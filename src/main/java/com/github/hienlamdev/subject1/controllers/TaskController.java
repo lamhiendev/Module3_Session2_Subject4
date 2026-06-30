@@ -3,11 +3,9 @@ package com.github.hienlamdev.subject1.controllers;
 import com.github.hienlamdev.subject1.models.Task;
 import com.github.hienlamdev.subject1.services.TaskService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -27,5 +25,14 @@ public class TaskController {
                     .collect(Collectors.toList());
         }
         return ResponseEntity.ok(allTasks);
+    }
+    @PostMapping
+    public ResponseEntity<String> createTask(@RequestBody Task newTask){
+        boolean isCreated = taskService.addTask(newTask);
+        if (isCreated) {
+            return ResponseEntity.status(HttpStatus.CREATED).body("Task created successfully!");
+        } else {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Failed to create Task: Assigned User does not exist.");
+        }
     }
 }

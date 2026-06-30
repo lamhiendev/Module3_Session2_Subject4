@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Data
 public class User {
-    private long id;
+    private Long id;
     private String username;
     private String email;
     private String role;

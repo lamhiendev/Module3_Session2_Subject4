@@ -13,4 +13,7 @@ public class UserService {
     public List<User> findALlUsers(){
         return userRepository.findAll();
     }
+    public User findUserById(long id){
+        return userRepository.findById((int) id);
+    }
 }

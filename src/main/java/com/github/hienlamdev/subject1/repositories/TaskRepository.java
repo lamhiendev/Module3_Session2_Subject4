@@ -17,19 +17,26 @@ public class TaskRepository {
         User u3 = userRepository.findById(3);
 
         // Hardcode ít nhất 10 tasks
-        tasks.add(new Task(1, "Setup Project", "Khởi tạo dự án Spring Boot", "HIGH", u1));
-        tasks.add(new Task(2, "Design Database", "Thiết kế thực thể User và Task", "HIGH", u1));
-        tasks.add(new Task(3, "Implement Repo", "Viết lớp UserRepository ảo", "MEDIUM", u2));
-        tasks.add(new Task(4, "Implement Service", "Xây dựng tầng nghiệp vụ Service", "MEDIUM", u2));
-        tasks.add(new Task(5, "Create Controller", "Viết API endpoints REST", "MEDIUM", u3));
-        tasks.add(new Task(6, "Unit Test API", "Kiểm thử các API trả về danh sách", "LOW", u3));
-        tasks.add(new Task(7, "Fix Driver Bug", "Sửa lỗi kết nối PostgreSQL", "HIGH", u1));
-        tasks.add(new Task(8, "Write Documents", "Viết tài liệu hướng dẫn bài tập", "LOW", u2));
-        tasks.add(new Task(9, "Refactor Code", "Tối ưu hóa các hàm trung gian", "MEDIUM", u1));
-        tasks.add(new Task(10, "Deploy Docker", "Đóng gói ứng dụng chạy thử", "LOW", u3));
+        tasks.add(new Task(1L, "Setup Project", "Khởi tạo dự án Spring Boot", "HIGH", u1));
+        tasks.add(new Task(2L, "Design Database", "Thiết kế thực thể User và Task", "HIGH", u1));
+        tasks.add(new Task(3L, "Implement Repo", "Viết lớp UserRepository ảo", "MEDIUM", u2));
+        tasks.add(new Task(4L, "Implement Service", "Xây dựng tầng nghiệp vụ Service", "MEDIUM", u2));
+        tasks.add(new Task(5L, "Create Controller", "Viết API endpoints REST", "MEDIUM", u3));
+        tasks.add(new Task(6L, "Unit Test API", "Kiểm thử các API trả về danh sách", "LOW", u3));
+        tasks.add(new Task(7L, "Fix Driver Bug", "Sửa lỗi kết nối PostgreSQL", "HIGH", u1));
+        tasks.add(new Task(8L, "Write Documents", "Viết tài liệu hướng dẫn bài tập", "LOW", u2));
+        tasks.add(new Task(9L, "Refactor Code", "Tối ưu hóa các hàm trung gian", "MEDIUM", u1));
+        tasks.add(new Task(10L, "Deploy Docker", "Đóng gói ứng dụng chạy thử", "LOW", u3));
     }
 
     public List<Task> findAll() {
         return tasks;
+    }
+
+    public void save(Task task){
+        Long nextId = tasks.isEmpty() ? 1L : tasks.get(tasks.size() - 1).getId() + 1L;
+        task.setId(nextId);
+
+        tasks.add(task);
     }
 }

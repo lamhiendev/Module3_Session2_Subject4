@@ -8,9 +8,9 @@ import java.util.List;
 @Repository
 public class UserRepository {
     List<User> users = new ArrayList<>(List.of(
-            new User(1,"hienlamdev","hienlamdev@gmail.com","developer"),
-            new User(2,"giahan","giahan@gmail.com","customer"),
-            new User(3,"baongan","ngannguyen@gmail.com","PM")
+            new User(1L,"hienlamdev","hienlamdev@gmail.com","developer"),
+            new User(2L,"giahan","giahan@gmail.com","customer"),
+            new User(3L,"baongan","ngannguyen@gmail.com","PM")
     ));
 
     public List<User> findAll() {

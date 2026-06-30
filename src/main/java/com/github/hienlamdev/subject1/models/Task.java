@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 @Data
 
 public class Task {
-    private long id;
+    private Long id;
     private String title;
     private String description;
     private String priority;
